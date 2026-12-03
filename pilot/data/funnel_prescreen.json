@@ -1,0 +1,17 @@
+{
+  "union_unique": 8062,
+  "course_keyword_not_archived": 1913,
+  "pushed_since_2025": 1047,
+  "prescreen_reasons": {
+    "pass": 343,
+    "no_manifest": 606,
+    "commits_lt_10": 62,
+    "repo_unavailable": 4,
+    "size_gt_300MB": 32
+  },
+  "after_fork_archived_private_filter": 1043,
+  "with_python_or_npm_manifest": 437,
+  "and_commits_ge_10": 375,
+  "and_size_le_300MB": 343,
+  "tree_truncated_among_final": 2
+}
