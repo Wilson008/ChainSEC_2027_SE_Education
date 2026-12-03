@@ -8,7 +8,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 paper = os.path.join(here, "..", "paper")
 tmp = os.path.join(paper, "_t")
 os.makedirs(tmp, exist_ok=True)
-for f in ("main.tex", "refs.bib", "pilot_numbers.tex", "IEEEtran.cls", "IEEEtran.bst"):
+for f in ("main.tex", "refs.bib", "IEEEtran.cls", "IEEEtran.bst"):
     shutil.copy(os.path.join(paper, f), tmp)
 s = open(os.path.join(tmp, "main.tex"), encoding="utf-8").read()
 s = s.replace(r"\usepackage{cite}",

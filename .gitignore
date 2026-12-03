@@ -1,3 +1,9 @@
 
 _dl/
 _t/
+pilot/private/
+pilot/_clones/
+pilot/data/registry_cache/
+pilot/data/*.csv
+pilot/logs/spot_check.md
+pilot/logs/errors.log

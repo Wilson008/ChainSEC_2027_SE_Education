@@ -10,8 +10,6 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\newcommand{\pilotMacro}[1]{\ifcsname pilot@#1\endcsname\csname pilot@#1\endcsname\else\textbf{??}\fi}
-\IfFileExists{pilot_numbers.tex}{\input{pilot_numbers}}{}
 \newcommand{\Dg}{\ensuremath{\mathcal{G}}}
 \newcommand{\Do}{\ensuremath{\mathcal{O}}}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
@@ -34,7 +32,7 @@ Karlsruhe, Germany}}
 \begin{abstract}
 \textbf{Background:} Software engineering (SE) practice is moving from writing code to directing, reviewing, and verifying changes that AI agents produce. Evidence on how SE education responds comes from instructor self-reports and static syllabus snapshots; no study follows how teaching and assessment artifacts actually change.
 \textbf{Objective:} We test four pre-specified hypotheses on whether publicly visible SE course artifacts from 2021 to 2026 adapt to AI-agent competencies, and whether the gap between ``generation'' and ``oversight'' coverage mirrors what open-source practice demands.
-\textbf{Method:} Confirmatory repository-mining study. Education side: instructor-run course repositories, reconstructed per semester. Practice side: human interventions on agent pull requests in AIDev v5. Artifacts are labeled with a shared competency ontology by a pinned LLM whose validity is gated by dual-author gold standards, positive controls, and negative controls. Tests are one-sided Wilcoxon signed-rank tests with Holm correction and university-clustered bootstrap intervals. Explicit rules separate ``non-adoption'' from ``not observable''. A first probe of the sampling frame found it skewed to 2026, which we corrected in the design.
+\textbf{Method:} Confirmatory repository-mining study. Education side: instructor-run course repositories, reconstructed per semester. Practice side: human interventions on agent pull requests in AIDev v5. Artifacts are labeled with a shared competency ontology by a pinned LLM whose validity is gated by dual-author gold standards, positive controls, and negative controls. Tests are one-sided Wilcoxon signed-rank tests with Holm correction and university-clustered bootstrap intervals. Explicit rules separate ``non-adoption'' from ``not observable''. Two small probes of the sampling frame found that text search alone is skewed to 2026 or too sparse for our target, so the design adds sources and a hard feasibility gate.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -50,10 +48,10 @@ We propose to fill this gap by treating course repositories as versioned softwar
 (i) a pre-specified measurement design with observability rules that separate ``not adopted'' from ``not observable'';
 (ii) a competency ontology shared by education and practice, with one annotation protocol per side;
 (iii) outcome-neutral gates (quality checks, positive and negative controls) that decide before any test whether the data can speak to a hypothesis; and
-(iv) a first probe of the sampling frame whose negative result changed our design.
+(iv) two probes of the sampling frame whose negative results changed our design.
 
 \section{Background}
-\noindent\textbf{Curriculum guidance.} The most recent dedicated undergraduate SE curriculum guideline we are aware of is SE2014~\cite{se2014}. SWEBOK v4 is a body of knowledge organized in 18 knowledge areas, not a curriculum~\cite{swebok4}. We use SWEBOK areas only as a scoping aid.
+\noindent\textbf{Curriculum guidance.} The most recent dedicated undergraduate SE curriculum guideline we are aware of is SE2014~\cite{se2014}. SWEBOK v4 is a body of knowledge organized in 18 knowledge areas, not a curriculum~\cite{swebok4}. SWEBOK areas serve only as a scoping aid.
 
 \noindent\textbf{Education research.} An early working group report reviewed 71 primary articles and surveyed students and instructors about generative AI in computing education~\cite{prather2023robots}. The closest work to ours is Geng et al., who code the learning objectives, assessments, topics, and tools of 23 courses~\cite{geng2026mapping}. We differ in three ways: our design is longitudinal; we sample legacy and newly created courses side by side; and we align education artifacts with observed practice in one competency ontology.
 
@@ -62,9 +60,9 @@ We propose to fill this gap by treating course repositories as versioned softwar
 \noindent\textbf{Practice evidence.} AIDev records what humans do around agent pull requests: reviews, review comments, follow-up commits, and linked issues~\cite{li2026aidev,li2026aidev75m}. Version~5 fully paginates these sub-resources (earlier versions truncated them at 30 items per pull request~\cite{li2026aidev75m}), so we use it and not the version of the first AIDev paper~\cite{li2025rise}. Its popular-repository subset (more than 100 stars) offers about 25\,400 repositories, 542\,000 reviews, and 291\,000 review comments~\cite{li2026aidev75m}.
 
 \section{Competency Framework and Hypotheses}
-\noindent\textbf{Ontology.} Both sides share one ontology, built top-down from seed frameworks~\cite{kam2025skills,alenezi2026native,swebok4}. Seven candidate dimensions: D1~specification and intent expression; D2~understanding AI-generated and cross-file changes; D3~review and defect identification; D4~verification and test adequacy; D5~agent instruction and constraint design (e.g., \texttt{AGENTS.md}); D6~risk and security validation; D7~accountability, attribution, and disclosure. Each entry has a definition, inclusion and exclusion criteria, positive and negative examples, and a source trace. For the hypotheses we group dimensions into \emph{generation} $\Dg=\{$D1, D5$\}$ and \emph{oversight} $\Do=\{$D2, D3, D4, D6$\}$. D7 is governance and is reported descriptively only. The grouping is fixed here, before any data are seen.
+\noindent\textbf{Ontology.} Both sides share one ontology, built top-down from seed frameworks~\cite{kam2025skills,alenezi2026native,swebok4}. Seven candidate dimensions: D1~specification and intent expression; D2~understanding AI-generated and cross-file changes; D3~review and defect identification; D4~verification and test adequacy; D5~agent instruction and constraint design (e.g., \texttt{AGENTS.md}); D6~risk and security validation; D7~accountability, attribution, and disclosure. Each entry has a definition, inclusion and exclusion criteria, examples, and a source trace. For the hypotheses we group dimensions into \emph{generation} $\Dg=\{$D1, D5$\}$ and \emph{oversight} $\Do=\{$D2, D3, D4, D6$\}$. D7 is governance and is reported descriptively only. The grouping is fixed here, before any data are seen.
 
-\noindent\textbf{Roles.} Each competency evidence item gets one of four roles: Mentioned, Taught, Practiced, or Assessed, with an evidence strength (explicit or implicit). Practiced and Assessed show up in assignments and rubrics; Taught lives in slides and videos that are often not public. All confirmatory tests therefore use only Practiced and Assessed. The other roles are reported descriptively with their observability rates.
+\noindent\textbf{Roles.} Each competency evidence item gets one of four roles: Mentioned, Taught, Practiced, or Assessed, with an evidence strength (explicit or implicit). Practiced and Assessed show up in assignments and rubrics; Taught lives in slides and videos that are often not public. Confirmatory tests therefore use only Practiced and Assessed; the other roles are reported descriptively.
 
 \noindent\textbf{Observability.} Two dimensions are separated: \emph{temporal observability} (can an artifact be tied to a semester?) and \emph{artifact coverage} (do public materials suffice to judge a competency?). Repository activity alone is never evidence. Four conclusions follow: \emph{observed adoption} (temporally observable, evidence found); \emph{observed non-adoption} (temporally observable, coverage sufficient, no evidence); \emph{unknown} (not temporally observable, or coverage insufficient); \emph{not applicable} (the competency is outside the course's scope under a pre-defined rule: declared learning objectives first, a SWEBOK-area-by-course-type table second). Unknown and not-applicable offerings are excluded from the tests and handled in sensitivity analyses.
 
@@ -131,29 +129,28 @@ SIZE, OBS, LMS & CF & R,O,N & Log number of files per offering; artifact-coverag
 
 \noindent\textbf{Practice side.} We use AIDev v5 (frozen snapshot AIDev-7.6M, cutoff 31 March 2026) and its popular-repository subset~\cite{li2026aidev75m}. Units are human review comments, change requests, and follow-up commits attached to agent pull requests, with the pull request description and a diff summary as context. We cap each repository at 100 units, drawn at random, so large repositories cannot dominate. Only observed behavior counts; the frequency of configuration files is never used as a proxy. Included are all six agents in v5 and both merged and unmerged pull requests, so that rejected agent work is not lost. Excluded are comments by bot accounts and by the pull request's own agent, and comments shorter than three words.
 
-\noindent\textbf{Exploratory pilot probe.} To test the frame before registering it, we ran a small probe in November 2026 (scripts written with the help of Claude~\cite{claude2026}; code and data are in the replication package) with eight AI-agnostic course-term queries against the GitHub search API, excluding forks. Of \pilotMacro{nCand} candidates, \pilotMacro{nCourse} carried a course-term signal; we drew \pilotMacro{nProbed} non-archived ones at random and probed file trees and yearly commit counts for 2021--2026 (Table~\ref{tab:pilot}).
+\noindent\textbf{Exploratory pilot probes.} To test the frame before registering it, we ran two small probes in November 2026 (scripts written with the help of Claude~\cite{claude2026}; code and data are in the replication package). Both use AI-agnostic course terms on the GitHub search API (forks excluded), draw non-archived repositories with a course-term signal at random, and probe file trees and yearly commit counts for 2021--2026. Pilot~1 used eight queries ordered by recency (1620 candidates, 60 probed). Pilot~2 sliced six queries by creation year, 2018--2026 (6\,632 candidates, 1\,769 usable), and probed 60 repositories created before November 2022 (Legacy candidates) and 30 created later (New candidates); see Table~\ref{tab:pilot}.
 
 \begin{table}[t]
 \centering\small
-\caption{Pilot probe ($N=\pilotMacro{nProbed}$ sampled repositories; single rater, not a gold standard).}
+\caption{Pilot probes (single rater, not a gold standard). P1: recency frame; P2: frame sliced by creation year.}
 \label{tab:pilot}
-\begin{tabular}{@{}lr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-Property & Repos\\
+ & P1 & P2 Legacy & P2 New\\
 \midrule
-Instructor/institution-run course repository (any field) & \pilotMacro{nIsCourse}\\
-\quad of which SE courses & \pilotMacro{nSE}\\
-With any commit before 2026 & \pilotMacro{nPre2026}\\
-Commits in $\ge3$ of the 6 years 2021--2026 & \pilotMacro{nMultiYear}\\
-Assignment-like paths & \pilotMacro{nAssign}\\
-Rubric/grading-like paths & \pilotMacro{nRubric}\\
-Syllabus/schedule-like paths & \pilotMacro{nSyllabus}\\
-Agent configuration files (\texttt{AGENTS.md}, \ldots) & \pilotMacro{nAgentCfg}\\
+Repositories probed & 60 & 60 & 30\\
+Instructor/institution-run course repository (any field) & 13 & 15 & 8\\
+\quad of which SE courses & 1 & 5 & 1\\
+\quad of which active both in 2021--22 and in 2025--26 & 0 & 1 & --\\
+With any commit before 2026 & 8 & 39 & 19\\
+Commits in $\ge3$ of the 6 years 2021--2026 & 3 & 17 & 3\\
+Assignment-like / rubric-like paths & 46 / 13 & 33 / 2 & 18 / 2\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The probe is negative for the naive frame. First, it is skewed to the present: \pilotMacro{nCreated2026} of \pilotMacro{nCand} candidates were created in 2026, and only \pilotMacro{nPre2026} of \pilotMacro{nProbed} probed repositories show a commit before 2026. Searching by recency returns mostly new, AI-era repositories, which is exactly the over-estimation of adoption we want to avoid. Second, precision is low: only \pilotMacro{nIsCourse} probed repositories are instructor-run course repositories, and only \pilotMacro{nSE} is an SE course; the rest are student coursework, applications, or link lists, in line with the known finding that many GitHub projects are personal and inactive~\cite{kalliamvakou2014perils}. Third, path-based proxies fire often (assignment-like paths in \pilotMacro{nAssign} repositories) but say little without course identity. We therefore slice the frame by creation year, put university organizations and course-code patterns first, and verify identity manually.
+Pilot~1 was negative: 1215 of 1620 candidates were created in 2026, only 8 of 60 probed repositories show an earlier commit, and only 1 is an SE course; the rest are student coursework, applications, or link lists, in line with the known fact that many GitHub projects are personal and inactive~\cite{kalliamvakou2014perils}. Pilot~2 repairs the temporal skew (776 of 6\,632 candidates, 12\%, were created in 2026; 39 of 60 Legacy candidates show earlier commits) but not the precision: 5 of 60 Legacy candidates (8\%, 95\% Wilson interval 4--18\%) are SE courses and only one of them has history in both periods. Extrapolated to the 780 Legacy candidates we harvested, this is about 65 SE courses (interval 28--141) and about 13 with usable history (interval 2--69), below the 75 Legacy courses H1--H2 require. The estimate covers only the first 200 hits per query and year, so it bounds the harvest, not GitHub, but it shows that text search alone cannot reach the target. Stage~2 therefore adds university organizations and links from course websites to the frame, and Go/No-Go~A is a real gate.
 
 \section{Execution Plan}
 Figure~\ref{fig:pipe} shows the pipeline. All steps are scripted except gold-standard annotation and spot checks. Existing tools: the GitHub REST API, \texttt{pdftotext}, and the AIDev v5 tables. New: our scripts for steps E1--E4 and P1--P3.
@@ -189,7 +186,7 @@ Figure~\ref{fig:pipe} shows the pipeline. All steps are scripted except gold-sta
 
 \noindent\textbf{Statistical tests.} H1--H3 use one-sided Wilcoxon signed-rank tests~\cite{wilcoxon1945} on per-course paired quantities (H1: $d_c-a_c$; H2: $\Delta s_c-0.10$; H3: $\mathrm{cov}_\Dg-\mathrm{cov}_\Do$). H4 uses a one-sided Wilcoxon signed-rank test of $\rho_r-0.5$ over repositories. We report the Hodges--Lehmann estimate~\cite{hodges1963} with a 95\% bootstrap interval that resamples universities, not files~\cite{field2007bootstrap}. The four tests form one family with Holm correction~\cite{holm1979} at a family-wise $\alpha=0.05$. Offerings of one course are aggregated by their median before testing, so that courses with many offerings do not dominate. As a robustness check against dependence inside a university, H1--H3 are repeated on per-university medians whenever at least 20 universities contribute. All tests are one-sided because direction follows from the stated rationale; zero differences are handled by the Pratt method~\cite{pratt1959}, ties by mid-ranks, and courses with no observable data for a variable are dropped and counted, not imputed. Each hypothesis is judged supported only if its Holm-adjusted $p<0.05$ and the lower bound of the 95\% interval of the estimate excludes the null value. LLM misclassification is corrected for prevalence estimates with the stratified confusion matrices of the gold standard, in the manner of Rogan and Gladen~\cite{rogan1978}; an ordinary bootstrap cannot repair systematic error.
 
-\noindent\textbf{Power.} Simulating the Wilcoxon test with normal paired differences at the strictest Holm level ($\alpha=0.0125$), a sample of 62 courses gives 77\% power for $d_z=0.4$ and 94\% for $d_z=0.5$; 75 courses give 86\% and 97\% (simulation script in the package). We therefore require 75 usable Legacy courses for H1--H2. H3 uses all eligible Intermediate and Advanced courses; H4 needs no power analysis because the sample is in the thousands.
+\noindent\textbf{Power.} Simulating the Wilcoxon test with normal paired differences at the strictest Holm level ($\alpha=0.0125$), a sample of 62 courses gives 77\% power for $d_z=0.4$ and 94\% for $d_z=0.5$; 75 courses give 86\% and 97\% (simulation script in the package). We therefore require 75 usable Legacy courses for H1--H2; H3 uses all eligible courses; H4 needs no power analysis (thousands of repositories).
 
 \noindent\textbf{Outcome-neutral tests.} Before any hypothesis is tested, each of the following must pass; none depends on the direction of a result. If a gate fails, the dependent hypotheses are reported as \emph{not testable} and the failure is documented as a deviation.
 \begin{itemize}
@@ -203,13 +200,13 @@ Figure~\ref{fig:pipe} shows the pipeline. All steps are scripted except gold-sta
 \item \textbf{NC2} (negative control) Agent orchestration (D5) is Practiced or Assessed in at most 5\% of introductory-programming offerings; more suggests over-labeling.
 \end{itemize}
 
-\noindent\textbf{Decision rules.} Go/No-Go~A (H1, H2): Q1 and Q2 pass, at least 50\% of probed courses have analyzable assignments or grading artifacts, and the extrapolated frame holds at least 100 courses from at least 20 universities, 75 of them Legacy with comparable semesters. Go/No-Go~B (H3, H4): Q3, Q4, PC1, PC2, NC1, and NC2 pass, and a one-page comparability memo shows an explicit evidence rule for every competency on both sides. B failing does not stop A. If A fails, we report that public repositories cannot support a longitudinal study of course adaptation and narrow to a cross-sectional analysis of New courses.
+\noindent\textbf{Decision rules.} Go/No-Go~A (H1, H2): Q1 and Q2 pass, at least 50\% of probed courses have analyzable assignments or grading artifacts, and the extrapolated frame holds at least 100 courses from at least 20 universities, 75 of them Legacy with comparable semesters. Go/No-Go~B (H3, H4): Q3, Q4, PC1, PC2, NC1, and NC2 pass, and a one-page comparability memo shows an explicit evidence rule for every competency on both sides. B failing does not stop A. If A fails, we report that public repositories cannot support a longitudinal study and narrow to a cross-sectional analysis of New courses.
 
-\noindent\textbf{Feasibility.} The education side needs roughly 200 GitHub API calls per course, about 24\,000 for 120 courses, well inside one day of the authenticated rate limit. The practice side runs on local copies of the AIDev v5 tables, and we label at most 50\,000 practice-side units, drawn by random repository and stratified by agent, plus all education-side items (expected in the low tens of thousands). Manual effort is limited to the gold standards, identity checks, and the comparability memo, about 6--10 person-weeks.
+\noindent\textbf{Feasibility.} The education side needs about 200 GitHub API calls per course, well inside one day of the rate limit. The practice side runs on local copies of the AIDev v5 tables, and we label at most 50\,000 practice-side units, drawn by random repository and stratified by agent, plus all education-side items (expected in the low tens of thousands). Manual effort is limited to the gold standards, identity checks, and the comparability memo, about 6--10 person-weeks.
 
 \noindent\textbf{Registration freeze.} At in-principle acceptance we freeze and deposit, with a time stamp, in the preprint required by the track: frame queries and slices, codebook and prompts (as hashes), the pinned model identifier, sampling seeds, exclusion and observability rules, and the analysis scripts (as a git tag). Any later change is a documented deviation.
 
-\noindent\textbf{Sensitivity analyses.} Not-applicable as non-adoption; unknown excluded vs.\ worst-case; D5 and D7 grouped differently; mixed-effects models with university random intercepts and the confounders of Table~\ref{tab:vars}; only the manually verified subset. Legacy and New are never pooled.
+\noindent\textbf{Sensitivity analyses.} Not-applicable as non-adoption; unknown excluded vs.\ worst-case; D5 and D7 grouped differently; mixed-effects models with university random intercepts and the confounders of Table~\ref{tab:vars}; manually verified subset only. Legacy and New are never pooled.
 
 \noindent\textbf{Planned exploratory analyses.} These carry no confirmatory claim: (a) descriptive evolution of AI-related artifacts and assessments per offering; (b) the distribution of time to adoption for competencies courses adopt, by a discrete-time (semester) event-history model~\cite{singer1993time} with interval, right, and left censoring, and descriptive only below 30 events; (c) course-level correlates of adaptation with mixed-effects models~\cite{bates2015lme4}, where country is a control and is not interpreted as system quality.
 
